@@ -1,1 +1,217 @@
 
+/* ==========================================================================
+   RESET E CONFIGURAÇÕES DE CONFORTO VISUAL
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Uma fonte limpa e moderna que não cansa os olhos do leitor */
+    font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+
+/* Paleta de Cores Inspirada na Natureza */
+:root {
+    --verde-agro: #2e7d32;       /* Tom de folhas saudáveis */
+    --verde-escuro: #1b5e20;     /* Tom da mata densa */
+    --marrom-terra: #8d6e63;     /* Tom de solo fértil */
+    --fundo-suave: #f1f8e9;      /* Um verde bem clarinho para o fundo não cansar os olhos */
+    --texto-grafite: #37474f;    /* Cinza escuro para melhor leitura que o preto puro */
+    --branco-puro: #ffffff;
+}
+
+body {
+    background-color: var(--fundo-suave);
+    color: var(--texto-grafite);
+    line-height: 1.6; /* Dá um respiro entre as linhas de texto */
+}
+
+/* Limitador de largura para o site não esticar demais em telas gigantes */
+.container-central {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   COMPONENTES E BLOCOS DE CONTEÚDO
+   ========================================================================== */
+
+/* Topo com uma imagem bonita de fundo */
+.topo-pagina {
+    background: linear-gradient(rgba(46, 125, 50, 0.85), rgba(27, 94, 32, 0.9)), 
+                url('https://unsplash.com') no-repeat center/cover;
+    color: var(--branco-puro);
+    text-align: center;
+    padding: 80px 0;
+}
+
+.topo-pagina h1 {
+    font-size: 2.8rem;
+    margin-bottom: 12px;
+}
+
+/* Menu que gruda no topo quando você rola a página */
+.menu-navegacao {
+    background-color: var(--verde-escuro);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.menu-navegacao ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+}
+
+.menu-navegacao a {
+    display: block;
+    color: var(--branco-puro);
+    text-decoration: none;
+    padding: 18px 22px;
+    font-weight: 600;
+    transition: all 0.3s ease; /* Faz a cor mudar de forma suave ao passar o mouse */
+}
+
+.menu-navegacao a:hover {
+    background-color: var(--verde-agro);
+}
+
+/* Os cartões onde as informações ficam organizadas */
+.cartao-conteudo {
+    background-color: var(--branco-puro);
+    padding: 40px;
+    margin: 35px 0;
+    border-radius: 12px; /* Bordas arredondadas dão toque mais moderno e amigável */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.03); /* Sombra bem leve para flutuar na tela */
+}
+
+.cartao-conteudo h2 {
+    color: var(--verde-agro);
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--fundo-suave);
+}
+
+/* Grades Inteligentes: Se adaptam sozinhas ao tamanho da tela */
+.grade-dois-lados {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.grade-tres-lados {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.caixa-informativa {
+    background-color: var(--fundo-suave);
+    padding: 25px;
+    border-radius: 8px;
+    /* Uma bordinha de terra na esquerda para dar charme */
+    border-left: 5px solid var(--marrom-terra);
+}
+
+.caixa-informativa h3 {
+    color: var(--verde-escuro);
+    margin-bottom: 10px;
+}
+
+.centralized {
+    text-align: center;
+}
+
+/* ==========================================================================
+   ÁREA DA CALCULADORA
+   ========================================================================== */
+.painel-calculadora {
+    max-width: 550px;
+    margin-top: 25px;
+}
+
+.grupo-campo-digitacao {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.grupo-campo-digitacao label {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.grupo-campo-digitacao input {
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+/* Destaca o campo quando o usuário clica para digitar */
+.grupo-campo-digitacao input:focus {
+    border-color: var(--verde-agro);
+}
+
+.botao-bonito {
+    background-color: var(--verde-agro);
+    color: var(--branco-puro);
+    border: none;
+    padding: 14px 28px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.botao-bonito:hover {
+    background-color: var(--verde-escuro);
+}
+
+/* Resultado Dinâmico */
+.caixa-resultado {
+    margin-top: 25px;
+    padding: 25px;
+    background-color: #e8f5e9; /* Fundo verde de sucesso */
+    border: 1px solid #c8e6c9;
+    border-radius: 6px;
+}
+
+.nota-ecologica {
+    color: var(--verde-escuro);
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+/* Classe utilitária para esconder coisas temporariamente */
+.escondida {
+    display: none;
+}
+
+/* Rodapé */
+.rodape-pagina {
+    background-color: var(--texto-grafite);
+    color: var(--branco-puro);
+    text-align: center;
+    padding: 25px 0;
+    margin-top: 50px;
+}
+
+/* Ajuste rápido para celulares muito pequenos */
+@media (max-width: 600px) {
+    .menu-navegacao ul {
+        flex-direction: column;
+        text-align: center;
+    }
+    .menu-navegacao a {
+        padding: 12px;
+    }
+}
