@@ -1,1 +1,45 @@
 
+/**
+ * O script espera a página carregar 100% para garantir 
+ * que todos os botões e campos já existam na tela antes de agir.
+ */
+document.addEventListener('DOMContentLoaded', () => {
+    
+    // Capturando os elementos da tela para podermos conversar com eles
+    const botaoCalcular = document.getElementById('botao-calcular-insumo');
+    const campoHectares = document.getElementById('campo-area-hectares');
+    const painelResultado = document.getElementById('caixa-resultado');
+    const campoTextoQuilos = document.getElementById('texto-quantidade-insumo');
+
+    // Regra prática: Estimamos uma média sustentável de 150kg de insumo biológico para cada hectare
+    const QUILOS_POR_HECTARE = 150;
+
+    // Ficamos "ouvindo" o botão. Quando o usuário der o clique, executamos a função abaixo
+    botaoCalcular.addEventListener('click', () => {
+        
+        // Convertendo o texto que o usuário digitou em um número real
+        const tamanhoDaArea = parseFloat(campoHectares.value);
+
+        // Validando se o usuário não digitou bobeira ou deixou o campo vazio
+        if (isNaN(tamanhoDaArea) || tamanhoDaArea <= 0) {
+            alert('Ops! Digite um tamanho de área válido e maior que zero para podermos calcular. 😉');
+            painelResultado.classList.add('escondida'); // Garante que o resultado antigo suma se houver erro
+            return; // Interrompe o cálculo aqui
+        }
+
+        // A mágica matemática simples e transparente
+        const totalAduboNecessario = tamanhoDaArea * QUILOS_POR_HECTARE;
+
+        // Formata o número para o padrão brasileiro (ex: de 1000 para 1.000)
+        const numeroFormatadoBR = totalAduboNecessario.toLocaleString('pt-BR');
+
+        // Coloca o valor calculado dentro do texto da nossa caixinha de resultado
+        campoTextoQuilos.textContent = numeroFormatadoBR;
+        
+        // Remove a classe que escondia a caixinha, fazendo-a aparecer na tela
+        painelResultado.classList.remove('escondida');
+        
+        // Faz a página rolar suavemente até o resultado para o usuário ver direto
+        painelResultado.scrollIntoView({ behavior: 'smooth' });
+    });
+});
